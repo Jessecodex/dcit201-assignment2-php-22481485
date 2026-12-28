@@ -1,27 +1,30 @@
 <?php
 // Name: Gyimah Jesse Kofi
 // Student ID: 22481485
-// Question 3
+// Question 4
 declare(strict_types=1);
 
-require_once __DIR__ . '/PaymentMethods.php';
+require_once __DIR__ . '/ReportExporter.php';
 
-$methods = [
-    new MobileMoney(Network::MTN, "0241234567"),
-    new CardPayment("4111111111111234"),
-    new CashPayment(),
-    new BankTransfer("GCB Bank"),
+$rows = [
+    ["ID" => "10000001", "Name" => "Ama Mensah", "Score" => 78],
+    ["ID" => "10000002", "Name" => "Kofi Boateng", "Score" => 65],
+    ["ID" => "10000003", "Name" => "Efua Arthur", "Score" => 88],
 ];
 
-$totalFees = 0;
-foreach ($methods as $method) {
-    echo checkout($method, 200) . "\n";
-    $totalFees += $method->getFee(200);
+$date = date("Y-m-d");
+$exporters = [
+    new CsvExporter("Lab Scores", $date),
+    new MarkdownExporter("Lab Scores", $date),
+];
+
+foreach ($exporters as $exporter) {
+    echo $exporter->export($rows);
+    echo "Saved to " . saveReport($exporter, $rows, "lab-scores") . "\n\n";
 }
-echo "Total fees: GHS " . number_format($totalFees, 2) . "\n";
 
 try {
-    new MobileMoney(Network::Telecel, "12345");
-} catch (InvalidArgumentException $e) {
+    new ReportExporter("Test", $date);
+} catch (Error $e) {
     echo "Caught: {$e->getMessage()}\n";
 }
