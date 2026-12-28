@@ -1,47 +1,29 @@
 <?php
 // Name: Gyimah Jesse Kofi
 // Student ID: 22481485
-// Question 1
+// Question 2
 declare(strict_types=1);
 
-require_once __DIR__ . '/StudentRecord.php';
+require_once __DIR__ . '/FoodItem.php';
+require_once __DIR__ . '/SmartPhone.php';
 
-$student = new StudentRecord("22481485", "  Gyimah Jesse Kofi  ");
-echo "Record: {$student->studentId}, {$student->getName()}\n";
+$rice = new FoodItem("Jasmine Rice 5kg", 120, "FD-001", "2027-12-31");
+$milk = new FoodItem("Fresh Milk 1L", 25, "FD-002", "2026-11-30");
+$kettle = new ElectronicItem("Electric Kettle", 180, "EL-001", 12);
+$phone = new SmartPhone("Tecno Spark", 1500, "PH-001", 12, 128);
 
-var_dump($student->addScore("DCIT 201", 82));
-var_dump($student->addScore("MATH 121", 67.5));
-var_dump($student->addScore("UGRC 110", 58));
-echo "Score above 100: ";
-var_dump($student->addScore("DCIT 203", 105));
-echo "Duplicate course: ";
-var_dump($student->addScore("DCIT 201", 90));
-echo "Bad course code: ";
-var_dump($student->addScore("dcit201", 70));
-
-echo "Courses: {$student->getCourseCount()}\n";
-echo "Average: {$student->getAverage()}\n";
-foreach (["DCIT 201", "MATH 121", "UGRC 110", "DCIT 999"] as $code) {
-    echo "$code grade: {$student->getGrade($code)}\n";
+foreach ([$rice, $milk, $kettle, $phone] as $product) {
+    echo $product->getSummary() . "\n";
 }
 
-try {
-    $student->setName("   ");
-} catch (InvalidArgumentException $e) {
-    echo "Caught: {$e->getMessage()}\n";
+$today = date("Y-m-d");
+foreach ([$rice, $milk] as $food) {
+    echo "{$food->getSku()} expired? " . ($food->isExpired($today) ? "Yes" : "No") . "\n";
 }
-try {
-    print_r($student->scores);
-} catch (Error $e) {
-    echo "Caught: {$e->getMessage()}\n";
-}
-try {
-    $student->studentId = "11111111";
-} catch (Error $e) {
-    echo "Caught: {$e->getMessage()}\n";
-}
-try {
-    new StudentRecord("123", "Test");
-} catch (InvalidArgumentException $e) {
-    echo "Caught: {$e->getMessage()}\n";
-}
+
+$phone->applyDiscount(10);
+echo "After 10% discount: {$phone->getSummary()}\n";
+
+echo "Phone is a Product? " . ($phone instanceof Product ? "Yes" : "No") . "\n";
+echo "Parent of SmartPhone: " . get_parent_class($phone) . "\n";
+echo "Parent of ElectronicItem: " . get_parent_class(ElectronicItem::class) . "\n";
